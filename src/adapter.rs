@@ -1,7 +1,7 @@
 use std::{collections::HashMap, future::Future, sync::Arc};
 
 use chrono::Utc;
-use futures::{StreamExt, TryStreamExt, stream};
+use futures::{StreamExt, stream};
 use prost_types::Timestamp;
 
 use crate::{
@@ -62,13 +62,27 @@ impl Adapter {
         let reads: Vec<_> = courses
             .into_iter()
             .filter(|course| only.is_none_or(|id| id == course.id))
-            .map(|course| fetch(self.source.clone(), course.id))
+            .map(|course| {
+                let rows = fetch(self.source.clone(), course.id.clone());
+                async move { (course.id, rows.await) }
+            })
             .collect();
-        let rows: Vec<Vec<T>> = stream::iter(reads)
+        let mut classes: Vec<(String, Result<Vec<T>>)> = stream::iter(reads)
             .buffer_unordered(CONCURRENT_CLASSES)
-            .try_collect()
-            .await?;
-        Ok(rows.into_iter().flatten().collect())
+            .collect()
+            .await;
+        // Sorting makes the reported error the same whichever class answers first.
+        classes.sort_by(|a, b| a.0.cmp(&b.0));
+        for (course, rows) in &classes {
+            if let Err(error) = rows {
+                tracing::warn!(%course, %error, "Could not read a class");
+            }
+        }
+        let mut items = Vec::new();
+        for (_, rows) in classes {
+            items.extend(rows?);
+        }
+        Ok(items)
     }
 
     /// The student's submissions, each with the assignment it belongs to.
