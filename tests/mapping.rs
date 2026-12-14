@@ -393,3 +393,31 @@ fn material_kind_comes_from_a_single_attachment() {
         assert_eq!(material(&identity(), &row).kind(), expected);
     }
 }
+
+#[test]
+fn gems_and_notebooks_become_links() {
+    let mut row = work();
+    row.materials = serde_json::from_value(serde_json::json!([
+        {"gem": {"id": "g", "title": "Tutor", "url": "https://example.invalid/gem"}},
+        {"notebook": {"id": "n", "title": "Notes", "url": "https://example.invalid/notebook"}}
+    ]))
+    .unwrap();
+    let assignment = assignment(&identity(), &row).unwrap();
+    let links: Vec<_> = assignment
+        .instructions
+        .unwrap()
+        .blocks
+        .into_iter()
+        .filter_map(|block| match block.block {
+            Some(Block::Link(link)) => Some((link.title.unwrap(), link.url)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        links,
+        [
+            ("Tutor".into(), "https://example.invalid/gem".into()),
+            ("Notes".into(), "https://example.invalid/notebook".into()),
+        ]
+    );
+}

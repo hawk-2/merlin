@@ -47,6 +47,6 @@ A grade exists only when Google sends `assignedGrade`, which Classroom sets when
 
 - An assignment's kind is Other, with Google's `workType` as the provider kind. Google doesn't say whether work is homework or an exam.
 - A material with one link is a Link, and one with a single YouTube video is a Video. Other materials have no kind.
-- Descriptions and announcements are plain text. Drive files, videos, links and forms become links, and only HTTPS ones are kept.
+- Descriptions and announcements are plain text. Drive files, videos, links, forms, Gems and NotebookLM notebooks become links, and only HTTPS ones are kept.
 - Merlin asks for the student's email permission because Google's profile lookup needs an email, photo or roster permission. The email address is never passed to clients.
 - A submission is skipped, with a warning in the log, if Google doesn't list its assignment.
