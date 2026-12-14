@@ -99,6 +99,10 @@ pub struct Attachment {
     pub youtube_video: Option<YouTubeVideo>,
     pub link: Option<Link>,
     pub form: Option<Form>,
+    /// A Gemini Gem.
+    pub gem: Option<Link>,
+    /// A NotebookLM notebook.
+    pub notebook: Option<Link>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]

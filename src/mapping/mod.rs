@@ -56,7 +56,12 @@ fn link(attachment: &Attachment) -> Option<LinkContent> {
         (&file.alternate_link, &file.title)
     } else if let Some(video) = &attachment.youtube_video {
         (&video.alternate_link, &video.title)
-    } else if let Some(link) = &attachment.link {
+    } else if let Some(link) = attachment
+        .link
+        .as_ref()
+        .or(attachment.gem.as_ref())
+        .or(attachment.notebook.as_ref())
+    {
         (&link.url, &link.title)
     } else {
         let form = attachment.form.as_ref()?;
