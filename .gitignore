@@ -1,0 +1,11 @@
+# Rust
+/target
+
+# Config files
+.env
+.env.*
+!.env.example
+
+# Google login files
+client.json
+token.json
