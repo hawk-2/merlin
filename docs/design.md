@@ -29,7 +29,8 @@ A teammate asked for an LMSpec adapter for Google Classroom and a page for it in
 
 ## Constraints
 
-- Building starts December 20, 2026 at 12:00 PM ET. Submissions close December 27 at 12:00 PM ET.
+- This library is finished before the hackathon. The project's frontend is built during it, from December 20, 2026 at 12:00 PM ET to December 27 at 12:00 PM ET.
+- ForgeHacks rules require the submission to say what was added during the event, so this library is listed as earlier work.
 - Nothing is published until the project owner approves it.
 - The service listens on loopback only.
 - LMSpec builds need the Buf CLI.

@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Don't start Task 1 before December 20, 2026, 12:00 PM ET, unless the organizers approve earlier work.
+- Finish Tasks 1 to 7 before December 20, 2026, 12:00 PM ET. Tag the last commit before then `pre-hackathon`, so later work is easy to tell apart.
 - Don't publish the repo, push, or open a PR without the project owner's approval. Local commits are fine.
 - Code lives in `ForgeHacks/merlin`. The docs repo is cloned to `ForgeHacks/hawk-docs`. Paths in Tasks 1 to 6 are relative to `merlin`.
 - Provider ID `google-classroom`. Instance ID `classroom.google.com`, or `merlin-fixture` for the fixture.
