@@ -7,10 +7,19 @@ license = "MIT"
 repository = "https://github.com/hawk-2/merlin"
 keywords = ["lmspec", "google-classroom", "grpc", "lms", "education"]
 categories = ["api-bindings", "education"]
+default-run = "merlin"
 
 [lib]
 name = "merlin"
 path = "src/lib.rs"
+
+[[bin]]
+name = "merlin"
+path = "src/bin/merlin.rs"
+
+[[bin]]
+name = "merlin-login"
+path = "src/bin/merlin_login.rs"
 
 [dependencies]
 # LMSpec
@@ -56,7 +65,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # Utilities
 sha2 = "0.10"
 base64 = "0.22"
-secrecy = "0.10"
+secrecy = { version = "0.10", features = ["serde"] }
 uuid = { version = "1", features = ["v4"] }
 dotenvy = "0.15.7"
 
