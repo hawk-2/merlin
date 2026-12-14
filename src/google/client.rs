@@ -82,7 +82,10 @@ impl GoogleSource {
             .map_err(|_| Error::Unavailable)?;
         match response.status() {
             StatusCode::OK => {}
-            StatusCode::UNAUTHORIZED => return Err(Error::Unauthenticated),
+            StatusCode::UNAUTHORIZED => {
+                tracing::warn!("Google refused the login. Run merlin-login.");
+                return Err(Error::Unauthenticated);
+            }
             StatusCode::FORBIDDEN => return Err(Error::PermissionDenied),
             StatusCode::NOT_FOUND => return Err(Error::NotFound),
             StatusCode::TOO_MANY_REQUESTS => return Err(Error::RateLimited),

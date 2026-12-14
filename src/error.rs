@@ -9,6 +9,9 @@ pub enum Error {
     #[error("Invalid request: {0}")]
     InvalidRequest(String),
 
+    #[error("Google login: {0}")]
+    Login(String),
+
     #[error("Authentication required")]
     Unauthenticated,
 
@@ -51,7 +54,9 @@ impl From<Error> for Status {
 
             Error::InvalidRequest(msg) => Status::invalid_argument(msg),
 
-            Error::Unauthenticated => Status::unauthenticated("Authentication required"),
+            Error::Unauthenticated | Error::Login(_) => {
+                Status::unauthenticated("Authentication required")
+            }
 
             Error::PermissionDenied => Status::permission_denied("Permission denied"),
 

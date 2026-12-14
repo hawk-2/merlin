@@ -1,6 +1,16 @@
 use std::sync::Arc;
 
-use merlin::{adapter::Adapter, config::Config, google::source::FixtureSource, services::router};
+use anyhow::Context;
+use merlin::{
+    adapter::Adapter,
+    config::Config,
+    google::{
+        auth::{self, ClientConfig, RefreshingToken, StoredToken},
+        client::{API, GoogleSource},
+        source::FixtureSource,
+    },
+    services::{authenticated_router, router},
+};
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
@@ -18,7 +28,18 @@ async fn main() -> anyhow::Result<()> {
             let source = FixtureSource::from_json(include_str!("../../fixtures/classroom.json"))?;
             router(Adapter::new(Config::fixture(), Arc::new(source))?)?
         }
-        "google" => anyhow::bail!("The google profile is not available yet"),
+        "google" => {
+            let credential = std::env::var("MERLIN_GRPC_TOKEN")
+                .context("The google profile needs MERLIN_GRPC_TOKEN")?;
+            let timezone =
+                std::env::var("MERLIN_TIMEZONE").unwrap_or_else(|_| "America/New_York".into());
+            let config = Config::google(&timezone)?;
+            let client = ClientConfig::load(&auth::client_path()?)?;
+            let token = StoredToken::load(&auth::token_path()?)?;
+            let token = RefreshingToken::new(auth::TOKEN.parse()?, client, token)?;
+            let source = GoogleSource::new(API.parse()?, Arc::new(token))?;
+            authenticated_router(Adapter::new(config, Arc::new(source))?, credential.into())?
+        }
         _ => anyhow::bail!("MERLIN_PROFILE must be fixture or google"),
     };
 
