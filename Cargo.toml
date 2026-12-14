@@ -5,6 +5,7 @@ edition = "2024"
 description = "Google Classroom interoperability adapter for LMSpec"
 license = "MIT"
 repository = "https://github.com/hawk-2/merlin"
+readme = "README.md"
 keywords = ["lmspec", "google-classroom", "grpc", "lms", "education"]
 categories = ["api-bindings", "education"]
 default-run = "merlin"
