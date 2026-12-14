@@ -1,0 +1,458 @@
+{
+  "user": {
+    "id": "900",
+    "name": {
+      "givenName": "Sample",
+      "familyName": "Student",
+      "fullName": "Sample Student"
+    },
+    "emailAddress": "sample.student@example.invalid"
+  },
+  "courses": [
+    {
+      "id": "101",
+      "name": "Sample Biology",
+      "section": "Period 2",
+      "room": "301",
+      "courseState": "ACTIVE",
+      "alternateLink": "https://classroom.google.com/c/101",
+      "creationTime": "2026-09-01T12:00:00Z",
+      "updateTime": "2026-09-01T12:00:00Z"
+    },
+    {
+      "id": "102",
+      "name": "Sample History",
+      "courseState": "ACTIVE",
+      "alternateLink": "https://classroom.google.com/c/102",
+      "creationTime": "2026-09-01T12:00:00Z",
+      "updateTime": "2026-09-01T12:00:00Z"
+    }
+  ],
+  "courseWork": [
+    {
+      "courseId": "101",
+      "id": "1",
+      "title": "Cell diagram",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/1",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "description": "Label each part of the sample cell.",
+      "topicId": "10",
+      "maxPoints": 10,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 23
+      },
+      "dueTime": {
+        "hours": 4,
+        "minutes": 59
+      },
+      "materials": [
+        {
+          "link": {
+            "url": "https://example.invalid/cells",
+            "title": "Cell reference"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "101",
+      "id": "2",
+      "title": "Microscope notes",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/2",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "topicId": "10",
+      "maxPoints": 10,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 22
+      }
+    },
+    {
+      "courseId": "101",
+      "id": "3",
+      "title": "Osmosis lab report",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/3",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "maxPoints": 20,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 21
+      },
+      "dueTime": {}
+    },
+    {
+      "courseId": "101",
+      "id": "4",
+      "title": "Photosynthesis worksheet",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/4",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "maxPoints": 10,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 16
+      },
+      "dueTime": {
+        "hours": 14,
+        "minutes": 30
+      }
+    },
+    {
+      "courseId": "101",
+      "id": "5",
+      "title": "Enzyme warm-up",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/5",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "maxPoints": 10,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 15
+      },
+      "dueTime": {
+        "hours": 14
+      }
+    },
+    {
+      "courseId": "101",
+      "id": "6",
+      "title": "Genetics problem set",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/6",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "maxPoints": 15,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 24
+      },
+      "dueTime": {
+        "hours": 4,
+        "minutes": 59
+      }
+    },
+    {
+      "courseId": "101",
+      "id": "7",
+      "title": "Class survey",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/101/a/7",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z"
+    },
+    {
+      "courseId": "102",
+      "id": "1",
+      "title": "Which source is primary?",
+      "state": "PUBLISHED",
+      "workType": "SHORT_ANSWER_QUESTION",
+      "alternateLink": "https://classroom.google.com/c/102/a/1",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "topicId": "10",
+      "maxPoints": 5,
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 23
+      },
+      "dueTime": {
+        "hours": 13,
+        "minutes": 15
+      }
+    },
+    {
+      "courseId": "102",
+      "id": "2",
+      "title": "Map annotation",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/102/a/2",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "dueDate": {
+        "year": 2026,
+        "month": 12,
+        "day": 14
+      },
+      "dueTime": {
+        "hours": 4,
+        "minutes": 59
+      }
+    },
+    {
+      "courseId": "102",
+      "id": "3",
+      "title": "Reading log",
+      "state": "PUBLISHED",
+      "workType": "ASSIGNMENT",
+      "alternateLink": "https://classroom.google.com/c/102/a/3",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-10T14:00:00.000Z",
+      "dueDate": {
+        "year": 2027,
+        "month": 1,
+        "day": 8
+      },
+      "dueTime": {
+        "hours": 4,
+        "minutes": 59
+      }
+    }
+  ],
+  "submissions": [
+    {
+      "courseId": "101",
+      "courseWorkId": "1",
+      "id": "s1",
+      "userId": "900",
+      "state": "NEW",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z"
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "2",
+      "id": "s2",
+      "userId": "900",
+      "state": "CREATED",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "CREATED",
+            "stateTimestamp": "2026-12-11T15:00:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "3",
+      "id": "s3",
+      "userId": "900",
+      "state": "TURNED_IN",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "CREATED",
+            "stateTimestamp": "2026-12-11T15:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "TURNED_IN",
+            "stateTimestamp": "2026-12-13T20:30:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ],
+      "late": false
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "4",
+      "id": "s4",
+      "userId": "900",
+      "state": "RETURNED",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "CREATED",
+            "stateTimestamp": "2026-12-11T15:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "TURNED_IN",
+            "stateTimestamp": "2026-12-16T18:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "RETURNED",
+            "stateTimestamp": "2026-12-17T16:00:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ],
+      "late": true,
+      "assignedGrade": 9.5,
+      "draftGrade": 9.5
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "5",
+      "id": "s5",
+      "userId": "900",
+      "state": "RETURNED",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "CREATED",
+            "stateTimestamp": "2026-12-11T15:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "RETURNED",
+            "stateTimestamp": "2026-12-16T16:00:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ],
+      "assignedGrade": 0,
+      "draftGrade": 0
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "6",
+      "id": "s6",
+      "userId": "900",
+      "state": "RECLAIMED_BY_STUDENT",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "TURNED_IN",
+            "stateTimestamp": "2026-12-12T15:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "RECLAIMED_BY_STUDENT",
+            "stateTimestamp": "2026-12-13T15:00:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "101",
+      "courseWorkId": "7",
+      "id": "s7",
+      "userId": "900",
+      "state": "SUBMISSION_STATE_UNSPECIFIED",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z"
+    },
+    {
+      "courseId": "102",
+      "courseWorkId": "1",
+      "id": "s1",
+      "userId": "900",
+      "state": "NEW",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z"
+    },
+    {
+      "courseId": "102",
+      "courseWorkId": "2",
+      "id": "s2",
+      "userId": "900",
+      "state": "RETURNED",
+      "creationTime": "2026-12-10T14:00:00.000Z",
+      "updateTime": "2026-12-14T14:00:00.000Z",
+      "submissionHistory": [
+        {
+          "stateHistory": {
+            "state": "TURNED_IN",
+            "stateTimestamp": "2026-12-13T15:00:00Z",
+            "actorUserId": "900"
+          }
+        },
+        {
+          "stateHistory": {
+            "state": "RETURNED",
+            "stateTimestamp": "2026-12-15T15:00:00Z",
+            "actorUserId": "900"
+          }
+        }
+      ],
+      "assignedGrade": 5,
+      "draftGrade": 5
+    }
+  ],
+  "topics": [
+    {
+      "courseId": "101",
+      "topicId": "10",
+      "name": "Cells",
+      "updateTime": "2026-12-01T12:00:00Z"
+    },
+    {
+      "courseId": "102",
+      "topicId": "10",
+      "name": "Primary sources",
+      "updateTime": "2026-12-01T12:00:00Z"
+    }
+  ],
+  "materials": [
+    {
+      "courseId": "101",
+      "id": "20",
+      "title": "Cell video notes",
+      "description": "Read before the lab.",
+      "state": "PUBLISHED",
+      "topicId": "10",
+      "alternateLink": "https://classroom.google.com/c/101/m/20",
+      "creationTime": "2026-12-02T12:00:00Z",
+      "updateTime": "2026-12-02T12:00:00Z",
+      "materials": [
+        {
+          "link": {
+            "url": "https://example.invalid/cell-notes",
+            "title": "Cell notes"
+          }
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "courseId": "102",
+      "id": "30",
+      "text": "Bring your sample maps on Friday.",
+      "state": "PUBLISHED",
+      "alternateLink": "https://classroom.google.com/c/102/p/30",
+      "creationTime": "2026-12-13T12:00:00Z",
+      "updateTime": "2026-12-13T12:00:00Z"
+    }
+  ]
+}
