@@ -45,42 +45,18 @@ Use personal Google accounts and a test class. School accounts usually won't wor
 3. Create an OAuth client of type Desktop app and download its JSON file.
 4. Save that file as `~/.merlin/client.json`. Don't put it in a repo.
 
-### Sign in and start
+### Client-owned authorization
 
-```sh
-cargo run --locked --bin merlin-login
-```
+Start the adapter with `MERLIN_PROFILE=google cargo run --locked --bin merlin`. Set `MERLIN_TIMEZONE` to override America/New_York.
 
-Sign in as the student and leave every permission ticked. If one is missing, the command names it and saves nothing. The login is saved to `~/.merlin/token.json`, which only your account can read. `--no-open` prints the address without opening a browser, and `--timeout SECONDS` changes the five-minute wait.
+Every live RPC requires an [LMSpec authorization package](https://github.com/hawk-2/LMSpec/blob/main/docs/authorization.md) for `classroom.google.com` carrying the current Google access token. Each call has its own Google client. Sign-in and renewal belong to the calling client. The adapter does not load OAuth files or retain refresh tokens. The separate login utility is a client tool.
 
-Then start Merlin with a separate local credential:
-
-```sh
-export MERLIN_GRPC_TOKEN="$(openssl rand -hex 32)"
-MERLIN_PROFILE=google cargo run --locked --bin merlin
-```
-
-Clients send that credential as `authorization: Bearer <credential>`. For Kestrel, set `CORVUS_GRPC_TOKEN` to the same value. The Google login stays with Merlin.
-
-While the Google project is in Testing, Google ends each login after 7 days. Run `merlin-login` again and restart Merlin.
-
-### Settings
-
-Merlin also reads these from a `.env` file. See [.env.example](.env.example).
-
-| Setting | Default |
-|---|---|
-| `MERLIN_PROFILE` | `fixture`, or `google` for live data |
-| `MERLIN_GRPC_TOKEN` | required for `google`, at least 32 characters |
-| `MERLIN_TIMEZONE` | `America/New_York` |
-| `MERLIN_CLIENT_FILE` | `~/.merlin/client.json` |
-| `MERLIN_TOKEN_FILE` | `~/.merlin/token.json` |
-| `RUST_LOG` | `info` |
+The old shared bearer configuration no longer selects a user. Upgrade live clients before switching. Use authenticated TLS for remote transport. Unauthenticated calls are limited to the synthetic fixture profile.
 
 ## Limits
 
 - Only active classes where the signed-in user is a student are read.
-- If Google refuses one class, any list that covers it fails with `PERMISSION_DENIED`. LMSpec can't mark a list as incomplete, so Merlin doesn't return a partial one. Filtering by another class still works.
+- If Google refuses one class, any list that covers it fails with `PERMISSION_DENIED`. Merlin returns complete lists only. Filtering by another class still works.
 - Attachments are links. Merlin doesn't download files.
 - Page tokens stop working when Merlin restarts.
 

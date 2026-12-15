@@ -383,7 +383,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -925,8 +925,9 @@ checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 [[package]]
 name = "lmspec"
 version = "0.1.0"
-source = "git+https://github.com/hawk-2/LMSpec.git?branch=main#52def49c1837ffb975dbc50b00ecc9ba220510e4"
+source = "git+https://github.com/hawk-2/LMSpec.git?branch=main#a336dd01656bcec4c4ee06fabede312ddabb8718"
 dependencies = [
+ "base64 0.22.1",
  "prost",
  "prost-types",
  "tonic",
@@ -958,6 +959,7 @@ dependencies = [
  "tokio-stream",
  "tonic",
  "tonic-reflection",
+ "tower",
  "tracing",
  "tracing-subscriber",
  "url",
@@ -1332,7 +1334,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1485,7 +1487,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1740,7 +1742,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

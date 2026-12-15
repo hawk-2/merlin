@@ -80,6 +80,7 @@ pub(crate) fn page<T>(
         PageResponse {
             next_page_token: (end < total).then(|| encode(end as u64)),
             total_size: Some(total as u64),
+            ..Default::default()
         },
     ))
 }

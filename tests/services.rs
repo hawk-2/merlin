@@ -273,6 +273,7 @@ async fn pages(adapter: &Adapter, size: u32) -> Vec<Vec<String>> {
             adapter,
             ListAssignmentsRequest {
                 page: Some(PageRequest {
+                    allow_partial_results: None,
                     page_size: Some(size),
                     page_token: token,
                 }),
@@ -358,6 +359,7 @@ async fn cursors_only_work_where_they_were_issued() {
     let adapter = adapter();
     let page = |token: Option<String>| {
         Some(PageRequest {
+            allow_partial_results: None,
             page_size: Some(1),
             page_token: token,
         })
